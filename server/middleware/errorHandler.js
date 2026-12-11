@@ -19,6 +19,12 @@ export default function errorHandler(err, req, res, next) {
     message = "Invalid JSON in request";
   }
 
+  // A badly formed id (e.g. /api/products/123)
+  if (err.name === "CastError") {
+    status = 400;
+    message = "Invalid id";
+  }
+
   if (status === 500) console.error(err); // show real crashes in the terminal
   res.status(status).json({ message });
 }
