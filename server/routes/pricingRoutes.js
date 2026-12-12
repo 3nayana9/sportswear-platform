@@ -1,16 +1,18 @@
 import { Router } from "express";
+import {
+  runNow, listPricedProducts, listLogs, updateProductPricing,
+} from "../controllers/pricingController.js";
+import { updatePricingRules } from "../validators/pricingValidator.js";
+import validate from "../middleware/validate.js";
 import { protect } from "../middleware/authMiddleware.js";
 import authorize from "../middleware/roleMiddleware.js";
-import asyncHandler from "../utils/asyncHandler.js";
-import { repriceAll } from "../services/pricingEngine.js";
 
 const router = Router();
 router.use(protect, authorize("admin"));
 
-// POST /api/pricing/run  -> recalculates every product now and returns the details
-router.post("/run", asyncHandler(async (req, res) => {
-  const results = await repriceAll();
-  res.json({ count: results.length, results });
-}));
+router.post("/run", runNow);
+router.get("/products", listPricedProducts);
+router.get("/logs", listLogs);
+router.put("/products/:id", updatePricingRules, validate, updateProductPricing);
 
 export default router;

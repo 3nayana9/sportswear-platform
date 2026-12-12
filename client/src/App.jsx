@@ -14,6 +14,7 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import MyOrders from "./pages/MyOrders";
 import OrderDetails from "./pages/OrderDetails";
+import AdminPricing from "./pages/admin/AdminPricing";
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
 
           <Route element={<AdminRoute />}>
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/pricing" element={<AdminPricing />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

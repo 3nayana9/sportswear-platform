@@ -2,6 +2,9 @@ import "dotenv/config";
 import dns from "node:dns";
 import mongoose from "mongoose";
 import Product from "../models/Product.js";
+import SeasonRule from "../models/SeasonRule.js";
+import ProductEvent from "../models/ProductEvent.js";
+import PricingLog from "../models/PricingLog.js";
 
 // Same DNS fix your server needed
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
@@ -65,6 +68,21 @@ const docs = items.map(([name, category, sport, brand, basePrice, fitTendency, i
 
 await mongoose.connect(process.env.MONGO_URI);
 await Product.deleteMany({}); // start clean so you can re-run safely
+await ProductEvent.deleteMany({});
+await PricingLog.deleteMany({});
+await SeasonRule.deleteMany({});
 await Product.create(docs);
-console.log(`Seeded ${docs.length} products`);
+
+const DAY = 24 * 60 * 60 * 1000;
+const now = Date.now();
+await SeasonRule.create([
+  { name: "Football season", sport: "football", boostPercent: 5,
+    startDate: new Date(now - 30 * DAY), endDate: new Date(now + 60 * DAY) },
+  { name: "Cricket tournament", sport: "cricket", boostPercent: 8,
+    startDate: new Date(now - 5 * DAY), endDate: new Date(now + 25 * DAY) },
+  { name: "Running slow season", sport: "running", boostPercent: -5,
+    startDate: new Date(now - 10 * DAY), endDate: new Date(now + 40 * DAY) },
+]);
+
+console.log(`Seeded ${docs.length} products and 3 season rules`);
 await mongoose.disconnect();

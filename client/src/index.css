@@ -37,3 +37,8 @@ a { color: inherit; }
   .cart-line { grid-template-columns: 60px 1fr; }
   .order-row { grid-template-columns: 1fr 1fr; }
 }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #ddd; vertical-align: middle; }
+.table input[type="number"] { width: 90px; margin: 0; }
+.table input[type="checkbox"] { margin: 0; }
