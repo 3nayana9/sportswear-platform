@@ -1,7 +1,8 @@
 import Order from "../models/Order.js";
-import Product from "../models/product.js";
+import Product from "../models/Product.js";
 import AppError from "../utils/AppError.js";
 import asyncHandler from "../utils/asyncHandler.js";
+import ProductEvent from "../models/ProductEvent.js";
 
 // Takes `qty` items of one size out of stock, but ONLY if enough are left.
 // It is a single atomic database step, so two buyers can never take the last item.

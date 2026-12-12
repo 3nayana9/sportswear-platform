@@ -6,6 +6,8 @@ import errorHandler from "./middleware/errorHandler.js";
 import userRoutes from "./routes/userRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
+import eventRoutes from "./routes/eventRoutes.js";
+import pricingRoutes from "./routes/pricingRoutes.js";
 
 const app = express();
 
@@ -20,6 +22,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/pricing", pricingRoutes);
 
 // These two must come LAST
 app.use(notFound);

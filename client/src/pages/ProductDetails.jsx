@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { fetchProduct } from "../api/productApi";
 import PriceTag from "../components/common/PriceTag";
 import { useCart } from "../hooks/useCart";
+import { recordEvent } from "../api/eventApi"
 
 export default function ProductDetails() {
   const { id } = useParams(); // the id from the address /products/:id
@@ -24,7 +25,11 @@ export default function ProductDetails() {
     setSizeError("");
 
     fetchProduct(id)
-      .then((p) => { if (!ignore) setProduct(p); })
+            .then((p) => {
+        if (ignore) return;
+        setProduct(p);
+        recordEvent(p._id, "view");
+      })
       .catch((err) => {
         if (ignore) return;
         const status = err.response?.status;
@@ -56,6 +61,7 @@ export default function ProductDetails() {
     }
     setSizeError("");
     addItem(product._id, selectedSize, 1);
+    recordEvent(product._id, "cart");
     setAddedMessage("Added to cart");
   };
 

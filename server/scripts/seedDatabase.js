@@ -1,7 +1,7 @@
 import "dotenv/config";
 import dns from "node:dns";
 import mongoose from "mongoose";
-import Product from "../models/product.js";
+import Product from "../models/Product.js";
 
 // Same DNS fix your server needed
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
