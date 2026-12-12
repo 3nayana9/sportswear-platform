@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { fetchProduct } from "../api/productApi";
 import PriceTag from "../components/common/PriceTag";
+import { useCart } from "../hooks/useCart";
 
 export default function ProductDetails() {
   const { id } = useParams(); // the id from the address /products/:id
@@ -9,12 +10,18 @@ export default function ProductDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
+  const [addedMessage, setAddedMessage] = useState("");
+  const [sizeError, setSizeError] = useState("");
+  const { addItem } = useCart();
+  const navigate = useNavigate();
 
   useEffect(() => {
     let ignore = false;
     setLoading(true);
     setError("");
     setSelectedSize("");
+    setAddedMessage("");
+    setSizeError("");
 
     fetchProduct(id)
       .then((p) => { if (!ignore) setProduct(p); })
@@ -41,6 +48,17 @@ export default function ProductDetails() {
   const canTryOn = ["jersey", "footwear"].includes(product.category);
   const chosen = product.sizes.find((s) => s.label === selectedSize);
 
+  // Defined out here, where the buttons below can reach it
+  const handleAddToCart = () => {
+    if (!selectedSize) {
+      setSizeError("Please choose a size first");
+      return;
+    }
+    setSizeError("");
+    addItem(product._id, selectedSize, 1);
+    setAddedMessage("Added to cart");
+  };
+
   return (
     <div className="details">
       <img src={product.images?.[0]} alt={product.name} />
@@ -61,7 +79,7 @@ export default function ProductDetails() {
               key={s.label}
               disabled={s.stock === 0}
               className={s.label === selectedSize ? "size selected" : "size"}
-              onClick={() => setSelectedSize(s.label)}
+              onClick={() => { setSelectedSize(s.label); setSizeError(""); setAddedMessage(""); }}
             >
               {s.label}
             </button>
@@ -70,7 +88,16 @@ export default function ProductDetails() {
         {chosen && chosen.stock <= 5 && <p className="error">Only {chosen.stock} left!</p>}
 
         <div className="actions">
-          <button disabled title="Cart is built in the next phase">Add to cart (coming soon)</button>
+          <button onClick={handleAddToCart} disabled={product.totalStock === 0}>
+            {product.totalStock === 0 ? "Out of stock" : "Add to cart"}
+          </button>
+          {sizeError && <p className="error">{sizeError}</p>}
+          {addedMessage && (
+            <p className="success">
+              {addedMessage}.{" "}
+              <a href="/cart" onClick={(e) => { e.preventDefault(); navigate("/cart"); }}>View cart</a>
+            </p>
+          )}
           <button disabled title="Size advisor is built in a later phase">Find my size (coming soon)</button>
           {canTryOn && (
             <button disabled title="AR try-on is built in a later phase">Try it on (coming soon)</button>
