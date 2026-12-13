@@ -84,10 +84,26 @@ export const createProduct = asyncHandler(async (req, res) => {
 });
 
 // PUT /api/products/:id  (admin)
+// PUT /api/products/:id  (admin)
 export const updateProduct = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id);
   if (!product) throw new AppError("Product not found", 404);
+
+  const baseChanged =
+    req.body.basePrice !== undefined && Number(req.body.basePrice) !== product.basePrice;
+
   Object.assign(product, pickAllowed(req.body));
+
+  // A new base price resets the price band, unless the admin set those fields too
+  if (baseChanged) {
+    if (req.body.currentPrice === undefined) product.currentPrice = product.basePrice;
+    if (req.body.minPrice === undefined) product.minPrice = Math.round(product.basePrice * 0.85);
+    if (req.body.maxPrice === undefined) product.maxPrice = Math.round(product.basePrice * 1.15);
+  }
+
+  // Restocking raises the "starting stock" the pricing engine compares against
+  if (product.totalStock > product.initialStock) product.initialStock = product.totalStock;
+
   await product.save();
   res.json({ product });
 });

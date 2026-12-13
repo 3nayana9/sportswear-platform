@@ -9,6 +9,7 @@ import orderRoutes from "./routes/orderRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
 import pricingRoutes from "./routes/pricingRoutes.js";
 import seasonRoutes from "./routes/seasonRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/pricing", pricingRoutes);
 app.use("/api/seasons", seasonRoutes);
+app.use("/api/admin", adminRoutes);
 
 // These two must come LAST
 app.use(notFound);

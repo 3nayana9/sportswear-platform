@@ -15,7 +15,7 @@ async function reserveStock(productId, size, qty) {
 }
 
 // Puts stock back (used when an order fails or is cancelled)
-async function releaseStock(lines) {
+export async function releaseStock(lines) {
   for (const line of lines) {
     await Product.updateOne(
       { _id: line.product, "sizes.label": line.size },

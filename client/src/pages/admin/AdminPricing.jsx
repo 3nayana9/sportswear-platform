@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import {
   fetchPricedProducts, fetchPricingLogs, runPricingNow, updateProductPricing,
   fetchSeasonRules, createSeasonRule, updateSeasonRule, deleteSeasonRule,
 } from "../../api/pricingApi";
 import { formatPrice } from "../../utils/formatPrice";
+import AdminNav from "../../components/admin/AdminNav";
 
 const EMPTY_RULE = { name: "", category: "", sport: "", boostPercent: "", startDate: "", endDate: "" };
 
@@ -104,7 +104,7 @@ export default function AdminPricing() {
 
   return (
     <div>
-      <p><Link to="/admin">← Admin</Link></p>
+      <AdminNav />
       <h1>Dynamic pricing</h1>
       {message && <p className="success">{message}</p>}
       {error && <p className="error">{error}</p>}
