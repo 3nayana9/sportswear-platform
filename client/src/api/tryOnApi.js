@@ -5,5 +5,5 @@ export const requestTryOn = (productId, photoBlob, signal) => {
   const form = new FormData();
   form.append("productId", productId);
   form.append("photo", photoBlob, "photo.jpg");
-  return api.post("/try-on", form, { timeout: 120000, signal }).then((res) => res.data);
+  return api.post("/try-on", form, { timeout: 150000, signal }).then((res) => res.data);
 };

@@ -52,6 +52,12 @@ const items = [
 
 const randomStock = () => 5 + Math.floor(Math.random() * 26); // 5 to 30
 
+const REAL_IMAGES = {
+  "Football Club Home Jersey": "/products/football-home.jpg",
+  "Cricket Team Home Jersey": "/products/cricket-home.jpg",
+  "Football Club Away Jersey": "/products/football-away.jpg",
+};
+
 const docs = items.map(([name, category, sport, brand, basePrice, fitTendency, isSpecial]) => {
   let labels = ["One Size"];
   let sizeChart = [];
@@ -61,7 +67,7 @@ const docs = items.map(([name, category, sport, brand, basePrice, fitTendency, i
   return {
     name, category, sport, brand, basePrice, fitTendency, isSpecial, sizeChart,
     description: `${name} by ${brand}. Comfortable, durable and made for ${sport === "general" ? "everyday training" : sport}.`,
-    images: [`https://placehold.co/600x600/png?text=${encodeURIComponent(name)}`],
+    images: [REAL_IMAGES[name] || `https://placehold.co/600x600/png?text=${encodeURIComponent(name)}`],
     sizes: labels.map((label) => ({ label, stock: randomStock() })),
   };
 });
