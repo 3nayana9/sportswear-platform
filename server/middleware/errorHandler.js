@@ -25,6 +25,15 @@ export default function errorHandler(err, req, res, next) {
     message = "Invalid id";
   }
 
+    // Upload problems (file too big, wrong field name)
+  if (err.code === "LIMIT_FILE_SIZE") {
+    status = 400;
+    message = "That photo is too large (maximum 5 MB)";
+  } else if (err.name === "MulterError") {
+    status = 400;
+    message = "Upload failed. Send exactly one photo.";
+  }
+  
   if (status === 500) console.error(err); // show real crashes in the terminal
   res.status(status).json({ message });
 }

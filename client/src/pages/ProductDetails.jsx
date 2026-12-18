@@ -50,7 +50,7 @@ export default function ProductDetails() {
     );
   }
 
-  const canTryOn = ["jersey", "footwear"].includes(product.category);
+  
   const chosen = product.sizes.find((s) => s.label === selectedSize);
 
   // Defined out here, where the buttons below can reach it
@@ -105,8 +105,11 @@ export default function ProductDetails() {
             </p>
           )}
           <button disabled title="Size advisor is built in a later phase">Find my size (coming soon)</button>
-          {canTryOn && (
-            <button disabled title="AR try-on is built in a later phase">Try it on (coming soon)</button>
+          {product.category === "jersey" && (
+            <Link to={`/try-on/${product._id}`}><button style={{ width: "100%" }}>Try it on</button></Link>
+          )}
+          {product.category === "footwear" && (
+            <button disabled title="Shoe try-on is coming later">Try it on (coming soon)</button>
           )}
         </div>
       </div>

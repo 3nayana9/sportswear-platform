@@ -18,6 +18,8 @@ import AdminPricing from "./pages/admin/AdminPricing";
 import AdminProducts from "./pages/admin/AdminProducts";
 import AdminProductForm from "./pages/admin/AdminProductForm";
 import AdminOrders from "./pages/admin/AdminOrders";
+import ArSpike from "./pages/ArSpike";
+import TryOn from "./pages/TryOn";
 
 export default function App() {
   return (
@@ -30,7 +32,10 @@ export default function App() {
           <Route path="/signup" element={<Signup />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/try-on/:id" element={<TryOn />} />
+          <Route path="/try-on-live/:id" element={<TryOn mode="live" />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/ar-spike" element={<ArSpike />} />
 
           <Route element={<ProtectedRoute />}>
             <Route path="/profile" element={<Profile />} />
