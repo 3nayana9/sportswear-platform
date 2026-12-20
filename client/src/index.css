@@ -72,3 +72,14 @@ button.link { background: none; border: none; padding: 0; color: #2563eb; cursor
 .tryon-cam video { width: 100%; display: block; transform: scaleX(-1); }
 .btn-like { display: inline-block; padding: 0.5rem 0.75rem; border: 1px solid #767676; border-radius: 4px; background: #efefef; cursor: pointer; }
 @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+
+.size-advisor { margin-top: 0.75rem; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; max-width: 520px; }
+.size-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.size-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+.size-form input, .size-form select { padding: 0.4rem; }
+.size-form .full { grid-column: 1 / -1; }
+.badge { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8rem; color: #fff; }
+.badge-high { background: #15803d; }
+.badge-medium { background: #b45309; }
+.badge-low { background: #b91c1c; }
+@media (max-width: 500px) { .size-form { grid-template-columns: 1fr; } }

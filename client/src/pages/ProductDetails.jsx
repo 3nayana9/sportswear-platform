@@ -4,6 +4,7 @@ import { fetchProduct } from "../api/productApi";
 import PriceTag from "../components/common/PriceTag";
 import { useCart } from "../hooks/useCart";
 import { recordEvent } from "../api/eventApi"
+import SizeAdvisor from "../components/size/SizeAdvisor";
 
 export default function ProductDetails() {
   const { id } = useParams(); // the id from the address /products/:id
@@ -93,6 +94,13 @@ export default function ProductDetails() {
         </div>
         {chosen && chosen.stock <= 5 && <p className="error">Only {chosen.stock} left!</p>}
 
+                {(product.category === "jersey" || product.category === "footwear") && (
+          <SizeAdvisor
+            product={product}
+            onApply={(label) => { setSelectedSize(label); setSizeError(""); setAddedMessage(""); }}
+          />
+        )}
+
         <div className="actions">
           <button onClick={handleAddToCart} disabled={product.totalStock === 0}>
             {product.totalStock === 0 ? "Out of stock" : "Add to cart"}
@@ -104,7 +112,6 @@ export default function ProductDetails() {
               <a href="/cart" onClick={(e) => { e.preventDefault(); navigate("/cart"); }}>View cart</a>
             </p>
           )}
-          <button disabled title="Size advisor is built in a later phase">Find my size (coming soon)</button>
           {product.category === "jersey" && (
             <Link to={`/try-on/${product._id}`}><button style={{ width: "100%" }}>Try it on</button></Link>
           )}

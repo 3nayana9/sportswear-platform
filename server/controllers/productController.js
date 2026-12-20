@@ -46,10 +46,10 @@ export const listProducts = asyncHandler(async (req, res) => {
   if (Object.keys(priceFilter).length) filter.currentPrice = priceFilter;
 
   const sorts = {
-    price_asc: { currentPrice: 1 },
-    price_desc: { currentPrice: -1 },
-    newest: { createdAt: -1 },
-  };
+  price_asc: { currentPrice: 1, _id: 1 },
+  price_desc: { currentPrice: -1, _id: 1 },
+  newest: { createdAt: -1, _id: -1 },
+};
 
   const total = await Product.countDocuments(filter);
   const products = await Product.find(filter)

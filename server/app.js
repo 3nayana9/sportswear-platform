@@ -11,6 +11,7 @@ import pricingRoutes from "./routes/pricingRoutes.js";
 import seasonRoutes from "./routes/seasonRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import tryOnRoutes from "./routes/tryOnRoutes.js";
+import sizeRoutes from "./routes/sizeRoutes.js";
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.use("/api/pricing", pricingRoutes);
 app.use("/api/seasons", seasonRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/try-on", tryOnRoutes);
+app.use("/api/size-advice", sizeRoutes);
 
 // These two must come LAST
 app.use(notFound);
